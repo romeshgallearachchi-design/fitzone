@@ -1,0 +1,230 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #111;
+  color: #f3f3f3;
+  line-height: 1.6;
+}
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* Navbar */
+header {
+  background: #000;
+  padding: 15px 0;
+}
+
+nav ul li a:hover {
+  color: #f1c40f;
+}
+
+nav ul li a:hover::after {
+  width: 100%;
+}
+
+nav ul li a::after {
+  content: '';
+  height: 2px;
+  background: #f1c40f;
+  width: 0%;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  transition: 0.3s;
+}
+
+header .logo {
+  float: left;
+  font-size: 24px;
+  font-weight: bold;
+  color: #f1c40f;
+}
+nav ul {
+  list-style: none;
+  display: flex;
+  justify-content: right;
+}
+nav ul li {
+  margin-left: 20px;
+}
+nav ul li a {
+  color: #fff;
+  text-decoration: none;}
+
+.logout-btn {
+  background: #1c1c1c;
+  padding: 8px 14px;
+  border-radius: 5px;
+}
+
+/* Hero */
+#hero {
+  background: url('../img/hero.jpg') center center / cover no-repeat;
+  height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero-text {
+  background: rgba(0, 0, 0, 0.65);
+  padding: 40px;
+  text-align: center;
+  border-radius: 12px;
+  animation: fadeIn 1s ease-in;
+}
+.hero-text h1 {
+  font-size: 48px;
+  color: #fff;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+.hero-text .btn {
+  display: inline-block;
+  background: #f1c40f;
+  padding: 12px 25px;
+  color: #000;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background 0.3s ease;
+  margin-top: 20px;
+}
+.hero-text .btn:hover {
+  background: #ffe03f;
+}
+
+/* Section */
+section {
+  padding: 60px 0;
+}
+section h2 {
+  text-align: center;
+  color: #f1c40f;
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+/* Programs Section */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 30px;
+}
+.card, .trainer-card, .membership-card {
+  background: #1a1a1a;
+  padding: 25px;
+  border-radius: 12px;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover, .trainer-card:hover, .membership-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 20px rgba(241, 196, 15, 0.3);
+}
+.card h3 {
+  font-size: 22px;
+  color: #f1c40f;
+  margin-bottom: 10px;
+}
+.card p {
+  color: #ccc;
+  font-size: 15px;
+}
+
+/* Buttons (View Queries etc.) */
+.btn-action {
+  background: #f1c40f;
+  color: #000;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+.btn-action:hover {
+  background: #ffe03f;
+}
+
+/* Membership */
+.membership-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0;
+}
+.membership-card .btn {
+  background: #f1c40f;
+  padding: 10px 20px;
+  margin-top: 15px;
+  display: inline-block;
+  color: black;
+  text-decoration: none;
+  border-radius: 5px;
+}
+.membership-card .btn:hover {
+  background: #ffe03f;
+}
+
+/* Trainer Cards */
+.trainer-card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.trainer-card h3 {
+  margin-top: 10px;
+  font-size: 22px;
+  color: #f3f3f3;
+}
+.trainer-card p {
+  color: #ccc;
+  font-size: 14px;
+}
+
+/* Contact Form */
+form input, form textarea {
+  width: 100%;
+  padding: 12px;
+  background: #2a2a2a;
+  border: none;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  color: #fff;
+}
+form input:focus, form textarea:focus {
+  outline: 1px solid #f1c40f;
+}
+form button {
+  background: #f1c40f;
+  padding: 10px 20px;
+  color: black;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+form button:hover {
+  background: #ffe03f;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 20px 0;
+  background: #0c0c0c;
+  font-size: 14px;
+  color: #aaa;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}

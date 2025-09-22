@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Register - Fitzone</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: url('../img/login.jpg') no-repeat center center fixed;
+      background-size: cover;
+    }
+
+    .form-container {
+      background: rgba(0, 0, 0, 0.85);
+      padding: 40px;
+      border-radius: 12px;
+      max-width: 450px;
+      margin: 80px auto;
+      color: #fff;
+      box-shadow: 0 0 15px rgba(255, 221, 0, 0.4);
+    }
+
+    .form-container h2 {
+      color: #ffcc00;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .form-container input {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border: none;
+      border-radius: 6px;
+      background: #333;
+      color: #fff;
+    }
+
+    .form-container .btn {
+      width: 100%;
+      background: #ffcc00;
+      padding: 12px;
+      border: none;
+      color: #000;
+      font-weight: bold;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .form-container .btn:hover {
+      background: #ffdb4d;
+    }
+
+    .form-footer {
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .form-footer a {
+      color: #ffcc00;
+      text-decoration: none;
+    }
+
+    .form-footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>Create Your Fitzone Account</h2>
+    <form action="../php/register.php" method="POST" onsubmit="return validateForm()">
+      <input type="text" name="username" placeholder="Username" required>
+      <input type="email" name="email" placeholder="Email" required>
+      <input type="password" name="password" placeholder="Password" required minlength="6">
+      <input type="password" name="confirm" placeholder="Confirm Password" required>
+      <button type="submit" class="btn">Register</button>
+    </form>
+    <div class="form-footer">
+      <p>Already a member? <a href="login.html">Login</a></p>
+    </div>
+  </div>
+
+  <script>
+    function validateForm() {
+      const pwd = document.querySelector('input[name="password"]').value;
+      const confirm = document.querySelector('input[name="confirm"]').value;
+      if (pwd !== confirm) {
+        alert("Passwords do not match.");
+        return false;
+      }
+      return true;
+    }
+  </script>
+</body>
+</html>
